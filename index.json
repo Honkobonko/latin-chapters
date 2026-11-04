@@ -1,9 +1,14 @@
 ﻿{
-  "kapitel": [    
+  "kapitel": [
     {
       "id": "kapitel-1",
       "name": "Kapitel 1",
       "datei": "kapitel-1.json"
+    },
+    {
+      "id": "kapitel-2",
+      "name": "Kapitel 2",
+      "datei": "kapitel-2.json"
     }
   ]
 }
