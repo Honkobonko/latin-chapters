@@ -113,6 +113,10 @@
                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
                     <Button Content="Foto laden" Style="{StaticResource OrangeBtn}"
                             Click="BtnLoadImage_Click" Margin="0,0,8,0"/>
+                    <Button Content="&#x21B6;" ToolTip="90° links drehen" Style="{StaticResource OrangeBtn}"
+                            Click="BtnRotateLeft_Click" Margin="0,0,4,0" Padding="8,8"/>
+                    <Button Content="&#x21B7;" ToolTip="90° rechts drehen" Style="{StaticResource OrangeBtn}"
+                            Click="BtnRotateRight_Click" Margin="0,0,8,0" Padding="8,8"/>
                     <Button Content="OCR starten" Style="{StaticResource OrangeBtn}"
                             Click="BtnOcr_Click" x:Name="btnOcr" IsEnabled="False"/>
                     <TextBlock x:Name="lblOcrStatus" Foreground="#888" FontSize="12"

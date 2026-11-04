@@ -1,0 +1,109 @@
+GitHub-Repository fuer LateinLernen - Kapitel-Daten
+====================================================
+
+Repository-Name:  latin-chapters
+GitHub-User:      Honkobonko
+Sichtbarkeit:     Public (damit die App ohne Token zugreifen kann)
+URL:              https://github.com/Honkobonko/latin-chapters
+
+Die App laedt die Dateien von:
+https://raw.githubusercontent.com/Honkobonko/latin-chapters/main/
+
+
+Ordnerstruktur
+--------------
+
+latin-chapters/
+  index.json
+  kapitel-01.json
+  kapitel-02.json
+  kapitel-03.json
+  ...
+
+
+index.json (Kapitelverzeichnis)
+-------------------------------
+
+{
+  "kapitel": [
+    { "id": "kapitel-01", "name": "Lektion 1", "datei": "kapitel-01.json" },
+    { "id": "kapitel-02", "name": "Lektion 2", "datei": "kapitel-02.json" }
+  ]
+}
+
+- "id"    = eindeutiger Bezeichner (wird vom LateinTool automatisch generiert)
+- "name"  = Anzeigename in der App
+- "datei" = Dateiname der JSON-Datei im selben Ordner
+
+
+Kapitel-Dateien (z.B. kapitel-01.json)
+--------------------------------------
+
+[
+  {
+    "latein": "clarus, clara, clarum",
+    "lateinHinweis": "Adjektiv",
+    "deutsch": "klar, hell, beruehmt",
+    "deutschHinweis": ""
+  },
+  {
+    "latein": "amicus",
+    "lateinHinweis": "Substantiv, m.",
+    "deutsch": "Freund",
+    "deutschHinweis": ""
+  }
+]
+
+- Komma-getrennte Werte = Alternativen (jede wird einzeln akzeptiert)
+- Hinweise koennen leer sein (leerer String "")
+- Diese Dateien werden vom LateinTool erzeugt und exportiert
+
+
+Schritt-fuer-Schritt
+--------------------
+
+1. Auf github.com einloggen (User: Honkobonko)
+2. "New repository" klicken
+3. Name: latin-chapters
+4. Public auswaehlen
+5. "Add a README file" optional anhaken
+6. Repository erstellen
+7. index.json hochladen (oder per git push)
+8. Kapitel-JSONs hochladen (die das LateinTool exportiert hat)
+
+Danach: index.json mit dem LateinTool aktuell halten
+(Button "index.json aktualisieren" im Tool).
+
+
+Workflow mit dem LateinTool
+---------------------------
+
+1. LateinTool oeffnen
+2. Kapitelname eingeben (z.B. "Lektion 1")
+3. Foto laden und OCR starten, oder Vokabeln manuell eingeben
+4. Makron-Buttons (ae, ie, ...) nutzen fuer Sonderzeichen
+5. "JSON-Datei speichern" → direkt ins Repo speichern (z.B. kapitel-01.json)
+6. "index.json aktualisieren" → die index.json im Repo auswaehlen
+7. Aenderungen committen und pushen
+
+
+LateinTool mit ins Repo legen (optional)
+-----------------------------------------
+
+Das fertig gebaute Tool kann als Release oder in einem Unterordner
+mit ins Repo gelegt werden, z.B.:
+
+latin-chapters/
+  index.json
+  kapitel-01.json
+  kapitel-02.json
+  tools/
+    LateinTool.exe
+    LateinTool.dll
+    ...alle Dateien aus bin\Debug\net9.0-windows\
+
+So hat man alles an einem Ort. Die App ignoriert den tools-Ordner,
+sie liest nur index.json und die Kapitel-Dateien.
+
+Alternativ: GitHub Release erstellen und die EXE dort als
+Download anhaengen (sauberer, aber mehr Aufwand).

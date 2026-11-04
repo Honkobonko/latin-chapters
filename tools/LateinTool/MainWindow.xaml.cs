@@ -10,6 +10,7 @@ using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using Tesseract;
@@ -20,6 +21,7 @@ public partial class MainWindow : Window
 {
     private readonly ObservableCollection<VocabRow> _vocabRows = new();
     private string? _loadedImagePath;
+    private int _rotationAngle;
     private TextBox? _lastFocusedTextBox;
     private static readonly JsonSerializerOptions JsonOpts = new()
     {
@@ -67,15 +69,29 @@ public partial class MainWindow : Window
     private void LoadImage(string path)
     {
         _loadedImagePath = path;
+        _rotationAngle = 0;
         var bmp = new BitmapImage();
         bmp.BeginInit();
         bmp.UriSource = new Uri(path);
         bmp.CacheOption = BitmapCacheOption.OnLoad;
         bmp.EndInit();
         imgPreview.Source = bmp;
+        imgPreview.LayoutTransform = Transform.Identity;
         lblDropHint.Visibility = Visibility.Collapsed;
         btnOcr.IsEnabled = true;
         lblOcrStatus.Text = "";
+    }
+
+    private void BtnRotateLeft_Click(object sender, RoutedEventArgs e)
+    {
+        _rotationAngle = (_rotationAngle - 90 + 360) % 360;
+        imgPreview.LayoutTransform = new RotateTransform(_rotationAngle);
+    }
+
+    private void BtnRotateRight_Click(object sender, RoutedEventArgs e)
+    {
+        _rotationAngle = (_rotationAngle + 90) % 360;
+        imgPreview.LayoutTransform = new RotateTransform(_rotationAngle);
     }
 
     private void Window_DragOver(object sender, DragEventArgs e)
@@ -119,12 +135,20 @@ private async void BtnOcr_Click(object sender, RoutedEventArgs e)
 
         var imagePath = _loadedImagePath;
         var tessDataPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "tessdata");
+        var angle = _rotationAngle;
 
         var text = await Task.Run(() =>
         {
             using var engine = new TesseractEngine(tessDataPath, "deu+lat", EngineMode.Default);
             using var img = Pix.LoadFromFile(imagePath);
-            using var page = engine.Process(img);
+            using var rotated = angle switch
+            {
+                90 => img.Rotate90(RotationDirection.Clockwise),
+                180 => img.Rotate180(),
+                270 => img.Rotate90(RotationDirection.Counter_Clockwise),
+                _ => img.Clone()
+            };
+            using var page = engine.Process(rotated);
             return page.GetText();
         });
 
