@@ -141,15 +141,26 @@ private async void BtnOcr_Click(object sender, RoutedEventArgs e)
         {
             using var engine = new TesseractEngine(tessDataPath, "deu+lat", EngineMode.Default);
             using var img = Pix.LoadFromFile(imagePath);
-            using var rotated = angle switch
+            Pix rotated;
+            if (angle == 180)
             {
-                90 => img.Rotate90(RotationDirection.Clockwise),
-                180 => img.Rotate180(),
-                270 => img.Rotate90(RotationDirection.Counter_Clockwise),
-                _ => img.Clone()
-            };
+                var tmp = img.Rotate90(1);
+                rotated = tmp.Rotate90(1);
+                tmp.Dispose();
+            }
+            else
+            {
+                rotated = angle switch
+                {
+                    90 => img.Rotate90(1),
+                    270 => img.Rotate90(-1),
+                    _ => img.Clone()
+                };
+            }
             using var page = engine.Process(rotated);
-            return page.GetText();
+            var result = page.GetText();
+            rotated.Dispose();
+            return result;
         });
 
         txtOcrResult.Text = text;
