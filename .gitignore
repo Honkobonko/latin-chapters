@@ -1,0 +1,13 @@
+bin/
+obj/
+target/
+out/
+Thumbs.db
+.DS_Store
+.vscode/
+.vs/
+.idea/
+.env
+.env.local
+*.pem
+*.key
