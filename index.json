@@ -29,6 +29,11 @@
       "id": "kapitel-6",
       "name": "Kapitel 6",
       "datei": "kapitel-6.json"
+    },
+    {
+      "id": "kapitel-7",
+      "name": "Kapitel 7",
+      "datei": "kapitel-7.json"
     }
   ]
 }
